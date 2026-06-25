@@ -1,0 +1,29 @@
+package ec.com.uce.application.service;
+
+import ec.com.uce.domain.model.Factura;
+import ec.com.uce.infrastructure.repository.FacturaRepositoryImpl;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+
+@ApplicationScoped
+@Transactional
+public class FacturaService {
+
+    @Inject
+    private FacturaRepositoryImpl facturaRep;
+
+    public void guardar(Factura factura) {
+
+        factura.persist();
+        //this.facturaRep.persist(factura);
+
+    }
+
+    public Factura buscarPorId(Integer id) {
+        return Factura.findById(id);
+        //return this.facturaRep.findById(id);
+
+    }
+
+}
