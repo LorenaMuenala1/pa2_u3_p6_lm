@@ -62,6 +62,11 @@ public class Factura extends PanacheEntityBase{
         this.ruc = ruc;
     }
 
+    @Override
+    public String toString() {
+        return "Factura [id=" + id + ", fecha=" + fecha + ", numero=" + numero + ", ruc=" + ruc + "]";
+    }
+
     
     
 
