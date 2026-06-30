@@ -32,37 +32,21 @@ public class Main {
 
         @Override
         public int run(String... args) throws Exception {
-            System.out.println("Prueba ");
+           
+        
+
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("Nombre del hilo Main: " + nombreHilo);
+            System.out.println("ID: " + Thread.currentThread().threadId());
 
             Factura factura = new Factura();
-            factura.setFecha(LocalDate.of(2023, 4, 1));
+            factura.setFecha(LocalDate.now());
             factura.setRuc("8545263001");
             factura.setNumero("0001-003");
 
-            //this.facturaService.guardar(factura);
+            this.facturaService.guardar(factura);
 
-            Factura fact = this.facturaService.buscarPorId(1);
-            System.out.println("Numero de factura: " + fact.toString());
 
-            Mail mail = new Mail();
-            mail.setDestinatario("cliente@gmail.com");
-            mail.setAsunto("Envío de factura");
-            mail.setMensaje("Estimado cliente, se adjunta la factura de su compra. Gracias por su compra");
-            mail.setFecha(LocalDate.now());
-            //this.mailService.guardar(mail);
-
-            Mail mail1= this.mailService.buscarPorId(1);
-            System.out.println("Asunto del mail: " + mail1.toString());
-
-            Reporte reporte = new Reporte();
-            reporte.setNombre("Reporte de Facturas");
-            reporte.setTipo("PDF");
-            reporte.setFecha(LocalDate.now());
-            reporte.setComentario("Reporte generado exitosamente.");
-            //this.reporteService.guardar(reporte);
-
-            Reporte rep = this.reporteService.buscarPorId(1);
-            System.out.println("Tipo del reporte " + rep.toString());
 
             return 0;
         }

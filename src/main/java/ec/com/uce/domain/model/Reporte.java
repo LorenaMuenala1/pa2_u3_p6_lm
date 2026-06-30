@@ -1,4 +1,5 @@
 package ec.com.uce.domain.model;
+
 import java.time.LocalDate;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
@@ -84,9 +85,5 @@ public class Reporte extends PanacheEntityBase {
         sb.append('}');
         return sb.toString();
     }
-
-
-    
-
 
 }
