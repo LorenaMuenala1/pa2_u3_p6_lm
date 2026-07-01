@@ -1,12 +1,12 @@
 package ec.com.uce.infrastructure.repository;
 
-import ec.com.uce.domain.model.Reporte;
+import ec.com.uce.domain.model.Email;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-public class ReporteRepositoryImpl implements PanacheRepositoryBase<Reporte, Integer>{
+public class EmailRepositoryImpl implements PanacheRepositoryBase<Email,Integer>{
 
 }

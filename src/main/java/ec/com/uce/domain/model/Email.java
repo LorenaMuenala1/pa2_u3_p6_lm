@@ -2,7 +2,6 @@ package ec.com.uce.domain.model;
 
 import java.time.LocalDate;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,16 +11,15 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "mail")
-public class Mail extends PanacheEntityBase {
-
-    @Id
+@Table(name = "email")
+public class Email {
+     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_mail_generator")
     @SequenceGenerator(name = "seq_mail_generator", sequenceName = "seq_mail", allocationSize = 1)
     @Column(name = "mail_id")
     private Integer id;
 
-    @Column(name = "mail_destinatario")
+     @Column(name = "mail_destinatario")
     private String destinatario;
 
     @Column(name = "mail_asunto")
@@ -75,10 +73,11 @@ public class Mail extends PanacheEntityBase {
 
     @Override
     public String toString() {
-        return "Mail [id=" + id + ", destinatario=" + destinatario + ", asunto=" + asunto + ", mensaje=" + mensaje
+        return "Email [id=" + id + ", destinatario=" + destinatario + ", asunto=" + asunto + ", mensaje=" + mensaje
                 + ", fecha=" + fecha + "]";
     }
 
     
-}
 
+
+}

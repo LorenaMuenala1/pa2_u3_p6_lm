@@ -1,13 +1,7 @@
 package ec.com.uce;
 
-import java.time.LocalDate;
-
-import ec.com.uce.application.service.FacturaService;
-import ec.com.uce.application.service.MailService;
-import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Factura;
-import ec.com.uce.domain.model.Mail;
-import ec.com.uce.domain.model.Reporte;
+import ec.com.uce.application.service.EstudianteService;
+import ec.com.uce.domain.model.Estudiante;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -22,31 +16,22 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaService facturaService;
-
-        @Inject
-        private MailService mailService;
-
-        @Inject
-        private ReporteService reporteService;
+        private EstudianteService estudianteService;
 
         @Override
         public int run(String... args) throws Exception {
-           
-        
 
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("Nombre del hilo Main: " + nombreHilo);
+            String hilo = Thread.currentThread().getName();
+            System.out.println("Nombre del hilo Main: " + hilo);
             System.out.println("ID: " + Thread.currentThread().threadId());
 
-            Factura factura = new Factura();
-            factura.setFecha(LocalDate.now());
-            factura.setRuc("8545263001");
-            factura.setNumero("0001-003");
+            Estudiante estudiante = new Estudiante();
+            estudiante.setNombre("Lorena");
+            estudiante.setApellido("Muenala");
+            estudiante.setCedula("1723456789");
+            estudiante.setCorreo("lorena@gmail.com");
 
-            this.facturaService.guardar(factura);
-
-
+            estudianteService.guardar(estudiante);
 
             return 0;
         }

@@ -1,18 +1,12 @@
 package ec.com.uce.infrastructure.repository;
 
-import ec.com.uce.domain.model.Factura;
+import ec.com.uce.domain.model.Estudiante;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-public class FacturaRepositoryImpl implements PanacheRepositoryBase<Factura,Integer> {
-
-    public Factura buscarPorNumero(String numero){
-        return null;
-    }
-
-    
+public class EstudianteRepositoryImpl implements PanacheRepositoryBase<Estudiante,Integer> {
 
 }
