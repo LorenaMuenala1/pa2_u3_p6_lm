@@ -18,8 +18,7 @@ public class TiempoInterceptor {
             return context.proceed();
         } finally {
             long fin = System.currentTimeMillis();
-            System.out.println("Tiempo de ejecución: " + (fin - inicio) + " ms" + nombreMetodo);
-        }
+      System.out.println("Tiempo de ejecución del método " + nombreMetodo + ": " + (fin - inicio) + " ms");        }
     }
 
 }

@@ -37,12 +37,12 @@ public class FacturaService {
         Reporte rep = new Reporte();
         rep.setFecha(LocalDate.now());
         rep.setTipo("PDF");
-        rep.setComentario("Reporte de la factura");
+        rep.setComentario("--FACTURA---");
         reporteService.guardar(rep);
 
         Mail mail = new Mail();
-        mail.setAsunto("Factura");
-        mail.setDestinatario("lore@gamil.com");
+        mail.setAsunto("NUEVO MAIL");
+        mail.setDestinatario("lore@gmail.com");
         mail.setFecha(LocalDate.now());
         mail.setMensaje("Se ha generado el reporte de su factura");
         mailService.guardar(mail);
