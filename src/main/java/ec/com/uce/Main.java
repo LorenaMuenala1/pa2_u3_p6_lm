@@ -21,17 +21,25 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-            String hilo = Thread.currentThread().getName();
-            System.out.println("Nombre del hilo Main: " + hilo);
-            System.out.println("ID: " + Thread.currentThread().threadId());
-
+            // INSERTAR
             Estudiante estudiante = new Estudiante();
             estudiante.setNombre("Lorena");
             estudiante.setApellido("Muenala");
             estudiante.setCedula("1723456789");
             estudiante.setCorreo("lorena@gmail.com");
 
-            estudianteService.guardar(estudiante);
+            estudianteService.insertar(estudiante);
+
+            // ACTUALIZAR
+            estudiante.setNombre("Lorena Alexandra");
+            estudianteService.actualizar(estudiante);
+
+
+            // ELIMINAR
+            estudianteService.eliminar(9);
+        
+
+            
 
             return 0;
         }
