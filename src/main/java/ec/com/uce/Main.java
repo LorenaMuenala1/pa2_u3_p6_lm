@@ -1,5 +1,6 @@
 package ec.com.uce;
 
+import ec.com.uce.application.service.AuditoriaService;
 import ec.com.uce.application.service.EstudianteService;
 import ec.com.uce.domain.model.Estudiante;
 import io.quarkus.runtime.Quarkus;
@@ -18,12 +19,15 @@ public class Main {
         @Inject
         private EstudianteService estudianteService;
 
+        @Inject
+        private AuditoriaService auditoriaService;
+
         @Override
         public int run(String... args) throws Exception {
 
             // INSERTAR
             Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("Lorena");
+            estudiante.setNombre("Camila");
             estudiante.setApellido("Muenala");
             estudiante.setCedula("1723456789");
             estudiante.setCorreo("lorena@gmail.com");
@@ -34,12 +38,8 @@ public class Main {
             estudiante.setNombre("Lorena Alexandra");
             estudianteService.actualizar(estudiante);
 
-
             // ELIMINAR
-            estudianteService.eliminar(9);
-        
-
-            
+            //estudianteService.eliminar(9);
 
             return 0;
         }
