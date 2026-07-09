@@ -16,7 +16,6 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl reporteRepo;
 
-    @Auditar
     public void guardar(Reporte reporte) {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre del hilo ReporteService: " + nombreHilo);
@@ -29,8 +28,9 @@ public class ReporteService {
 
     }
 
-    public void guardarListaReportes(List<Reporte> lista){
-        for(Reporte p : lista){
+    @Auditar
+    public void guardarListaReportes(List<Reporte> lista) {
+        for (Reporte p : lista) {
 
             this.guardar(p);
         }

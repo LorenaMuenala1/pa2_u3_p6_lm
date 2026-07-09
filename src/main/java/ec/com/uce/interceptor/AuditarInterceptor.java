@@ -1,5 +1,10 @@
 package ec.com.uce.interceptor;
 
+import java.time.LocalDateTime;
+
+import ec.com.uce.application.service.AuditoriaService;
+import ec.com.uce.domain.model.Auditoria;
+import jakarta.inject.Inject;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
@@ -7,18 +12,39 @@ import jakarta.interceptor.InvocationContext;
 @Auditar
 @Interceptor
 public class AuditarInterceptor {
+ 
+    @Inject
+    private AuditoriaService auditoriaService;
+ 
     @AroundInvoke
     public Object medirTiempo(InvocationContext context) throws Exception {
-
-        String nombreMetodo = context.getMethod().getName();
+ 
         long inicio = System.currentTimeMillis();
-        System.out.println("iniciando Metodo: " + nombreMetodo);
+ 
+        Object resultado = context.proceed();
+ 
+        long fin = System.currentTimeMillis();
+ 
+        String metodo = context.getMethod().getName();
+        //String argumentos = Arrays.toString(context.getParameters());
+        int tiempo = (int) (fin - inicio);
+ 
+        System.out.println("Método: " + metodo);
+        //System.out.println("Argumentos: " + argumentos);
+        System.out.println("Tiempo: " + tiempo + " ms");
+ 
 
-        try {
-            return context.proceed();
-        } finally {
-            long fin = System.currentTimeMillis();
-      System.out.println("Tiempo de ejecución del método " + nombreMetodo + ": " + (fin - inicio) + " ms");        }
+        Auditoria auditoria = new Auditoria();
+        auditoria.setNombreMetodo(metodo);
+        //auditoria.setArgumentos(argumentos);
+        auditoria.setFechaHoraEjecucion(LocalDateTime.now());
+        auditoria.setTiempoEjecucionMs(tiempo);
+ 
+        
+        auditoriaService.insertar(auditoria);
+ 
+        return resultado;
+ 
     }
-
+ 
 }

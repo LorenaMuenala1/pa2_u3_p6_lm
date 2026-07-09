@@ -12,10 +12,6 @@ public class MailServiceTarea implements Runnable {
 
     private Mail mail;
 
-  
-
-
-
 
     public void setMail(Mail mail) {
         this.mail = mail;
