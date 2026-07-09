@@ -1,14 +1,10 @@
 package ec.com.uce;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.com.uce.application.service.FacturaService;
-import ec.com.uce.application.service.FacturaServiceCompletableFuture;
-import ec.com.uce.application.service.FacturaServiceParalelo;
-import ec.com.uce.application.service.MailService;
 import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Factura;
-import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -23,22 +19,28 @@ public class Main {
 
     public static class App implements QuarkusApplication {
 
-        @Inject
-        private FacturaServiceCompletableFuture facturaServiceCompletableFuture;
+      @Inject
+      private ReporteService reporteService;
 
         @Override
         public int run(String... args) throws Exception {
 
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("Nombre del hilo Main: " + nombreHilo);
-            System.out.println("ID: " + Thread.currentThread().threadId());
+          List<Reporte> lista = new ArrayList<>();
 
-            Factura factura = new Factura();
-            factura.setFecha(LocalDate.now());
-            factura.setRuc("8545263001");
-            factura.setNumero("0001-003");
+         
 
-            this.facturaServiceCompletableFuture.guardar(factura);
+          for (int i=0; i<10;i++){
+             Reporte r1 = new Reporte();
+          r1.setNombre("Texto prueba");
+          r1.setComentario("vacio");
+          r1.setFecha(LocalDate.now());
+          r1.setTipo("pdf");
+          lista.add(r1);
+
+          }
+
+          this.reporteService.guardarListaReportes(lista);
+
 
             return 0;
 

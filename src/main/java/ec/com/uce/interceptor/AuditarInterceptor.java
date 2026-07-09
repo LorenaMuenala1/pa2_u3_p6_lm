@@ -4,9 +4,9 @@ import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
-@MedirTiempo
+@Auditar
 @Interceptor
-public class TiempoInterceptor {
+public class AuditarInterceptor {
     @AroundInvoke
     public Object medirTiempo(InvocationContext context) throws Exception {
 

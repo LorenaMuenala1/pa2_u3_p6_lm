@@ -10,7 +10,7 @@ import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infrastructure.repository.FacturaRepositoryImpl;
-import ec.com.uce.interceptor.MedirTiempo;
+import ec.com.uce.interceptor.Auditar;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -34,8 +34,8 @@ public class FacturaServiceParalelo {
     private MailServiceTarea mailTarea;
 
 
-    @MedirTiempo
-    public void guardar(Factura factura) throws InterruptedException, ExecutionException {
+ @Auditar
+     public void guardar(Factura factura) throws InterruptedException, ExecutionException {
 
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre del hilo FacturaService: " + nombreHilo);

@@ -6,7 +6,7 @@ import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infrastructure.repository.FacturaRepositoryImpl;
-import ec.com.uce.interceptor.MedirTiempo;
+import ec.com.uce.interceptor.Auditar;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -27,7 +27,7 @@ public class FacturaService {
       
 
 
-    @MedirTiempo
+     @Auditar
     public void guardar(Factura factura) {
 
         String nombreHilo = Thread.currentThread().getName();
