@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.com.uce.application.service.MailService;
+import ec.com.uce.application.service.MensajeTextoService;
 import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Mail;
+import ec.com.uce.domain.model.MensajeTexto;
 import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -25,7 +25,9 @@ public class Main {
     private ReporteService reporteService;
 
     @Inject
-    private MailService mailService;
+    private MensajeTextoService mensajeTextoService;
+
+
 
     @Override
     public int run(String... args) throws Exception {
@@ -43,7 +45,20 @@ public class Main {
 
       this.reporteService.guardarListaReportes(lista);
 
-      List<Mail> listaMail = new ArrayList<>();
+      List<MensajeTexto> listaMensajes = new ArrayList<>();
+      for(int i=0; i < 500; i++){
+        MensajeTexto mensaje = new MensajeTexto();
+        mensaje.setEncabezado("Anuncio Imporante");
+        mensaje.setNumero("0980505731");
+        mensaje.setDescripcion("Su plan de telefonia ha vencido");
+        mensaje.setObservaciones("Este mensaje es automatico. NO REPSONDER ");
+        mensaje.setFecha(LocalDate.now());
+        listaMensajes.add(mensaje);
+      }
+
+      this.mensajeTextoService.guardarListaMensajes(listaMensajes);
+      
+
       
 
       return 0;

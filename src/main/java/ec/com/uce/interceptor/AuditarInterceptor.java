@@ -12,39 +12,37 @@ import jakarta.interceptor.InvocationContext;
 @Auditar
 @Interceptor
 public class AuditarInterceptor {
- 
+
     @Inject
     private AuditoriaService auditoriaService;
- 
+
     @AroundInvoke
     public Object medirTiempo(InvocationContext context) throws Exception {
- 
+
         long inicio = System.currentTimeMillis();
- 
+
         Object resultado = context.proceed();
- 
+
         long fin = System.currentTimeMillis();
- 
+
         String metodo = context.getMethod().getName();
-        //String argumentos = Arrays.toString(context.getParameters());
         int tiempo = (int) (fin - inicio);
- 
+
+        //String argumentos = "";
+
         System.out.println("Método: " + metodo);
-        //System.out.println("Argumentos: " + argumentos);
+        System.out.println("Fecha: " + LocalDateTime.now());
         System.out.println("Tiempo: " + tiempo + " ms");
- 
 
         Auditoria auditoria = new Auditoria();
         auditoria.setNombreMetodo(metodo);
-        //auditoria.setArgumentos(argumentos);
+        //auditoria.setArgumentos(argumento);
         auditoria.setFechaHoraEjecucion(LocalDateTime.now());
         auditoria.setTiempoEjecucionMs(tiempo);
- 
-        
+
         auditoriaService.insertar(auditoria);
- 
+
         return resultado;
- 
     }
- 
+
 }
