@@ -6,7 +6,7 @@ import java.util.List;
 
 import ec.com.uce.application.service.MensajeTextoService;
 import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Reporte;
+import ec.com.uce.domain.model.MensajeTexto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -29,6 +29,7 @@ public class Main {
     @Override
     public int run(String... args) throws Exception {
 
+      /* 
       List<Reporte> lista = new ArrayList<>();
       for (int i = 0; i < 1; i++) {
         Reporte r1 = new Reporte();
@@ -40,23 +41,27 @@ public class Main {
 
       }
 
-      this.reporteService.guardarListaReportesParalelo(lista);
+      //this.reporteService.guardarListaReportesParalelo(lista);
       //this.reporteService.guardarListaReportes(lista);
 
-      /*
-       * List<MensajeTexto> listaMensajes = new ArrayList<>();
-       * for(int i=0; i < 500; i++){
-       * MensajeTexto mensaje = new MensajeTexto();
-       * mensaje.setEncabezado("Anuncio Imporante");
-       * mensaje.setNumero("0980505731");
-       * mensaje.setDescripcion("Su plan de telefonia ha vencido");
-       * mensaje.setObservaciones("Este mensaje es automatico. NO REPSONDER ");
-       * mensaje.setFecha(LocalDate.now());
-       * listaMensajes.add(mensaje);
-       * }
-       * 
-       * this.mensajeTextoService.guardarListaMensajes(listaMensajes);
-       */
+      */
+      
+       List<MensajeTexto> listaMensajes = new ArrayList<>();
+        for(int i=0; i < 500000; i++){
+        MensajeTexto mensaje = new MensajeTexto();
+        mensaje.setEncabezado("Anuncio Imporante");
+        mensaje.setNumero("0980505731");
+        mensaje.setDescripcion("Su plan de telefonia ha vencido");
+        mensaje.setObservaciones("Este mensaje es automatico. NO RESPONDER ");
+        mensaje.setFecha(LocalDate.now());
+        listaMensajes.add(mensaje);
+        }
+       
+       //this.mensajeTextoService.guardarListaMensajes(listaMensajes);
+      
+       this.mensajeTextoService.guardarListaMensajesParalelo(listaMensajes);
+
+       
 
       return 0;
 

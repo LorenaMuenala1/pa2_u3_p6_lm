@@ -16,17 +16,24 @@ public class MensajeTextoService {
     @Inject
     private MensajeTextoRepositoryImpl mensajeRepo;
 
-     public void insertar(MensajeTexto mensaje) {
+     public void guardar(MensajeTexto mensaje) {
         this.mensajeRepo.persist(mensaje);
 
     }
 
+
     @Auditar
     public void guardarListaMensajes(List<MensajeTexto> lista) {
         for (MensajeTexto m : lista) {
-
-            this.insertar(m);
+            this.mensajeRepo.persist(m);
         }
+    }
+
+     @Auditar
+    public void guardarListaMensajesParalelo(List<MensajeTexto> lista) {
+        lista.parallelStream().forEach(mensaje->{
+            this.mensajeRepo.persist(mensaje);
+        });
     }
 
 
